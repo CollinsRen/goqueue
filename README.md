@@ -145,19 +145,22 @@ Tested on Apple M2, 10 workers, 500ms poll interval:
 ## Project Structure
 ```
 goqueue/
-├── cmd/server/main.go          # Entry point, wires all components
+├── cmd/server/main.go              # Entry point, wires all components
 ├── internal/
-│   ├── api/server.go           # HTTP server and route handlers
+│   ├── api/server.go               # HTTP server and route handlers
 │   ├── store/
-│   │   ├── store.go            # Interface + PostgreSQL implementation
-│   │   └── migrations/         # SQL schema
-│   ├── dispatcher/             # Polling loop, job dispatch
-│   ├── worker/                 # Goroutine pool, handler registry
-│   ├── handlers/               # Demo job implementations
-│   └── models/                 # Job struct and status types
+│   │   ├── store.go                # Interface + PostgreSQL implementation
+│   │   └── migrations/             # SQL schema
+│   ├── dispatcher/dispatcher.go    # Polling loop, job dispatch
+│   ├── worker/
+│   │   ├── pool.go                 # Goroutine pool, retry and DLQ logic
+│   │   └── registry.go             # Job handler registration
+│   ├── handlers/handlers.go        # Demo job implementations
+│   └── models/job.go              # Job struct and status types
 ├── docker-compose.yml
 ├── Dockerfile
 └── loadtest.sh
+
 ```
 
 ## Future Work
