@@ -1,0 +1,11 @@
+# Binary
+goqueue
+
+# Environment
+.env
+
+# Mac
+.DS_Store
+
+# VSCode
+.vscode/
